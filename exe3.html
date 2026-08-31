@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 3 - Autenticação</title>
+    <script>
+        class Usuario {
+            #email;
+            #senha;
+
+            constructor(email, senha) {
+                this.#email = email;
+                this.#senha = senha;
+            }
+
+            autenticar(emailEntrada, senhaEntrada) {
+                return this.#email === emailEntrada && this.#senha === senhaEntrada;
+            }
+        }
+
+        const user = new Usuario("dev@teste.com", "123456");
+
+        console.log(user.autenticar("dev@teste.com", "123456")); 
+        console.log(user.autenticar("dev@teste.com", "senhaErrada")); 
+    </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 1 - Conta Bancária</title>
+    <script>
+        class ContaBancaria {
+            #saldo = 0;
+
+            constructor(saldoInicial = 0) {
+                if (saldoInicial > 0) {
+                    this.#saldo = saldoInicial;
+                }
+            }
+
+            depositar(valor) {
+                if (valor > 0) {
+                    this.#saldo += valor;
+                    console.log(`Depósito de R$ ${valor.toFixed(2)} realizado.`);
+                } else {
+                    console.log("Valor de depósito inválido.");
+                }
+            }
+
+            sacar(valor) {
+                if (valor > 0 && valor <= this.#saldo) {
+                    this.#saldo -= valor;
+                    console.log(`Saque de R$ ${valor.toFixed(2)} realizado.`);
+                } else {
+                    console.log("Saque recusado: saldo insuficiente ou valor inválido.");
+                }
+            }
+
+            get saldo() {
+                return `R$ ${this.#saldo.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+        }
+
+        const conta = new ContaBancaria(100);
+        console.log(conta.saldo); 
+        conta.depositar(50);
+        console.log(conta.saldo); 
+        conta.sacar(200);         
+        conta.sacar(30);
+        console.log(conta.saldo);
+    </script>
+</head>
+<body></body>
+</html>

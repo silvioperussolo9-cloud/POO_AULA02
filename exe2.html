@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 2 - Veículos</title>
+    <script>
+        class Veiculo {
+            constructor(marca, modelo) {
+                this.marca = marca;
+                this.modelo = modelo;
+            }
+
+            ligar() {
+                console.log(`${this.marca} ${this.modelo} está ligado.`);
+            }
+        }
+
+        class Carro extends Veiculo {
+            acelerar() {
+                console.log(`O carro ${this.modelo} está acelerando: VRUM!`);
+            }
+        }
+
+        class Moto extends Veiculo {
+            empinar() {
+                console.log(`A moto ${this.modelo} está empinando: BOLOLO!`);
+            }
+        }
+
+        const meuCarro = new Carro("Toyota", "Corolla");
+        meuCarro.ligar();
+        meuCarro.acelerar();
+
+        const minhaMoto = new Moto("Honda", "CB 500");
+        minhaMoto.ligar();
+        minhaMoto.empinar();
+    </script>
+</head>
+<body></body>
+</html>

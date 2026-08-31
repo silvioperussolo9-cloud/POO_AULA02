@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 4 - Produtos</title>
+    <script>
+        class Produto {
+            constructor(nome, preco) {
+                this.nome = nome;
+                this.preco = preco;
+            }
+
+            descrever() {
+                return `Produto: ${this.nome} | Preço: R$ ${this.preco.toFixed(2)}`;
+            }
+        }
+
+        class ProdutoDigital extends Produto {
+            constructor(nome, preco, tamanhoMB) {
+                super(nome, preco);
+                this.tamanhoMB = tamanhoMB;
+            }
+
+            descrever() {
+                return `${super.descrever()} | Tamanho: ${this.tamanhoMB} MB`;
+            }
+        }
+
+        const livroFisico = new Produto("Livro Físico", 49.90);
+        console.log(livroFisico.descrever());
+
+        const eGame = new ProdutoDigital("Jogo Indie", 89.90, 4500);
+        console.log(eGame.descrever());
+    </script>
+</head>
+<body></body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 5 - Animais</title>
+    <script>
+        class Animal {
+            constructor(nome) {
+                this.nome = nome;
+            }
+
+            emitirSom() {
+                return "Som genérico de animal";
+            }
+        }
+
+        class Cachorro extends Animal {
+            emitirSom() {
+                return `${this.nome} faz: Au Au!`;
+            }
+        }
+
+        class Gato extends Animal {
+            emitirSom() {
+                return `${this.nome} faz: Miau!`;
+            }
+        }
+
+        class Passaro extends Animal {
+            emitirSom() {
+                return `${this.nome} faz: Piu Piu!`;
+            }
+        }
+
+        const pets = [
+            new Cachorro("Rex"),
+            new Gato("Felix"),
+            new Passaro("Piu")
+        ];
+
+        pets.forEach(pet => console.log(pet.emitirSom()));
+    </script>
+</head>
+<body></body>
+</html>
